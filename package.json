@@ -1,0 +1,12 @@
+{
+  "name": "cklc",
+  "version": "0.1.0",
+  "description": "Community Knowledge Licensing Commons: open, machine-readable terms for how AI may use library and community collections.",
+  "main": "docs/cklc.js",
+  "bin": { "cklc": "bin/cklc.js" },
+  "scripts": { "test": "node --test test/cklc.test.js" },
+  "engines": { "node": ">=18" },
+  "license": "Apache-2.0",
+  "author": "John Maina",
+  "keywords": ["libraries", "ai", "consent", "licensing", "open-access", "africa"]
+}

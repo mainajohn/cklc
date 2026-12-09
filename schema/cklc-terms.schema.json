@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CKLC terms record, v0.1",
+  "description": "A custodian's machine-readable terms for how AI systems may use a collection. Structure only; cross-field advice is in the reference implementation (docs/cklc.js).",
+  "type": "object",
+  "required": ["cklc_version", "collection", "custodian", "contact", "status", "effective_date", "terms"],
+  "additionalProperties": false,
+  "properties": {
+    "cklc_version": { "const": "0.1" },
+    "collection": {
+      "type": "object",
+      "required": ["id", "title"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "pattern": "^https?://\\S+$" }
+      }
+    },
+    "custodian": {
+      "type": "object",
+      "required": ["name", "country"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "url": { "type": "string", "pattern": "^https?://\\S+$" }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "anyOf": [{ "required": ["email"] }, { "required": ["url"] }],
+      "properties": {
+        "email": { "type": "string", "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" },
+        "url": { "type": "string", "pattern": "^https?://\\S+$" }
+      }
+    },
+    "status": { "enum": ["active", "suspended", "withdrawn"] },
+    "effective_date": { "type": "string", "format": "date" },
+    "review_date": { "type": "string", "format": "date" },
+    "terms": {
+      "type": "object",
+      "required": ["ai_training", "ai_retrieval", "research_tdm", "commercial_use", "attribution", "benefit_sharing", "consent_withdrawal"],
+      "additionalProperties": false,
+      "properties": {
+        "ai_training": { "enum": ["allow", "ask", "deny"] },
+        "ai_retrieval": { "enum": ["allow", "ask", "deny"] },
+        "research_tdm": { "enum": ["allow", "ask", "deny"] },
+        "commercial_use": { "enum": ["allow", "ask", "deny"] },
+        "attribution": { "enum": ["required", "requested", "none"] },
+        "benefit_sharing": { "enum": ["none", "negotiated", "fee", "community_fund"] },
+        "benefit_sharing_note": { "type": "string" },
+        "sensitive_knowledge": { "type": "boolean" },
+        "consent_withdrawal": {
+          "type": "object",
+          "required": ["supported"],
+          "additionalProperties": false,
+          "properties": {
+            "supported": { "type": "boolean" },
+            "notice_days": { "type": "integer", "minimum": 0, "maximum": 365 }
+          },
+          "if": { "properties": { "supported": { "const": true } } },
+          "then": { "required": ["notice_days"] }
+        }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "decision_body": { "type": "string" },
+        "decision_date": { "type": "string", "format": "date" }
+      }
+    },
+    "notes": { "type": "string" }
+  }
+}

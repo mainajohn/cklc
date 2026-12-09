@@ -1,0 +1,12 @@
+{
+  "cklc_version": "0.1",
+  "collection": { "id": "x", "title": "No contact" },
+  "custodian": { "name": "Example", "country": "KE" },
+  "status": "active",
+  "effective_date": "2027-06-01",
+  "terms": {
+    "ai_training": "deny", "ai_retrieval": "deny", "research_tdm": "deny", "commercial_use": "deny",
+    "attribution": "required", "benefit_sharing": "none",
+    "consent_withdrawal": { "supported": false }
+  }
+}

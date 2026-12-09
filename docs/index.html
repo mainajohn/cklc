@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CKLC terms generator (v0.1 prototype)</title>
+<meta name="description" content="Declare, in machine-readable form, how AI may use your library or community collection.">
+<style>
+:root{--bg:#fafaf7;--fg:#1d2430;--mut:#5b6573;--card:#fff;--line:#d5d9df;--acc:#1f5f8b;--ok:#17663a;--ask:#8a5a00;--no:#a32020;--okbg:#e6f4ea;--askbg:#fff4d6;--nobg:#fbe5e5;--code:#f1f3f5}
+@media (prefers-color-scheme:dark){:root{--bg:#14181f;--fg:#e8ebef;--mut:#9aa5b4;--card:#1b212b;--line:#334050;--acc:#7cb7e3;--ok:#7fd29b;--ask:#f0c46a;--no:#f08a8a;--okbg:#17301f;--askbg:#33290f;--nobg:#3a1c1c;--code:#222a36}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+header{padding:20px 16px 8px;max-width:1200px;margin:0 auto}
+h1{font-size:1.5rem;margin:0 0 4px}
+header p{margin:0;color:var(--mut);max-width:70ch}
+.badge{display:inline-block;font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--mut);margin-left:6px;vertical-align:middle}
+main{display:grid;gap:16px;grid-template-columns:1fr;max-width:1200px;margin:0 auto;padding:8px 16px 40px}
+@media (min-width:960px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sticky{position:sticky;top:12px;align-self:start}}
+fieldset{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:0 0 14px;padding:12px 14px 6px}
+legend{font-weight:600;padding:0 6px}
+label{display:block;font-size:.9rem;margin:8px 0 2px}
+.hint{font-size:.8rem;color:var(--mut);margin:0 0 4px}
+input[type=text],input[type=email],input[type=url],input[type=date],input[type=number],select,textarea{width:100%;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--fg)}
+input:focus,select:focus,textarea:focus,button:focus{outline:3px solid var(--acc);outline-offset:1px}
+.row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.check{display:flex;gap:8px;align-items:center;margin:10px 0}
+.check input{width:auto}.check label{margin:0}
+button{font:inherit;border:1px solid var(--acc);background:var(--acc);color:#fff;padding:7px 12px;border-radius:7px;cursor:pointer}
+@media (prefers-color-scheme:dark){button{color:#0b1118}}
+button.sec{background:transparent;color:var(--acc)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px 14px;margin-bottom:14px}
+.card h2{font-size:1rem;margin:0 0 8px}
+ul{margin:4px 0 4px 18px;padding:0}
+pre{background:var(--code);padding:10px;border-radius:8px;overflow:auto;max-height:360px;font:.8rem/1.4 ui-monospace,Menlo,Consolas,monospace;margin:0}
+.err{color:var(--no)}.warn{color:var(--ask)}.good{color:var(--ok)}
+.verdict{border-radius:8px;padding:8px 10px;font-weight:600;margin:8px 0}
+.v-allow{background:var(--okbg);color:var(--ok)}.v-ask{background:var(--askbg);color:var(--ask)}.v-deny{background:var(--nobg);color:var(--no)}
+.sr{position:absolute;left:-9999px}
+footer{max-width:1200px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Community Knowledge Licensing Commons <span class="badge">v0.1 prototype</span></h1>
+  <p>Say, in a form AI systems and people can both read, how your collection may be used by AI: training, retrieval and quotation, research, commercial use, credit, benefit-sharing and withdrawal of consent. Runs entirely in your browser. Nothing is uploaded.</p>
+</header>
+
+<main>
+<div>
+  <div class="bar" role="group" aria-label="Load an example">
+    <button class="sec" type="button" data-example="example-theses.json">Example: theses</button>
+    <button class="sec" type="button" data-example="example-oral-history.json">Example: oral histories</button>
+    <button class="sec" type="button" data-example="example-journal.json">Example: journal</button>
+    <button class="sec" type="button" id="reset">Clear</button>
+  </div>
+
+  <fieldset><legend>1. Collection</legend>
+    <label for="c_title">Title *</label><input id="c_title" type="text" autocomplete="off">
+    <label for="c_id">Identifier *</label><input id="c_id" type="text" autocomplete="off">
+    <p class="hint">A stable web address or URN that identifies the collection.</p>
+    <label for="c_url">Collection web address</label><input id="c_url" type="url" placeholder="https://">
+  </fieldset>
+
+  <fieldset><legend>2. Custodian and contact</legend>
+    <label for="u_name">Custodian name *</label><input id="u_name" type="text" autocomplete="organization">
+    <div class="row">
+      <div><label for="u_country">Country code *</label><input id="u_country" type="text" maxlength="2" placeholder="KE" autocomplete="off"></div>
+      <div><label for="u_url">Custodian web address</label><input id="u_url" type="url" placeholder="https://"></div>
+    </div>
+    <div class="row">
+      <div><label for="k_email">Contact email</label><input id="k_email" type="email" autocomplete="email"></div>
+      <div><label for="k_url">Or contact web page</label><input id="k_url" type="url" placeholder="https://"></div>
+    </div>
+    <p class="hint">At least one contact is required, so people can ask permission.</p>
+  </fieldset>
+
+  <fieldset><legend>3. Status and dates</legend>
+    <div class="row">
+      <div><label for="status">Status *</label>
+        <select id="status"><option>active</option><option>suspended</option><option>withdrawn</option></select></div>
+      <div><label for="effective">Effective date *</label><input id="effective" type="date"></div>
+    </div>
+    <label for="review">Review date</label><input id="review" type="date">
+  </fieldset>
+
+  <fieldset><legend>4. Terms for AI use</legend>
+    <p class="hint">allow = permitted. ask = only with the custodian's permission. deny = not permitted.</p>
+    <div class="row">
+      <div><label for="t_training">AI training *</label><select id="t_training"></select></div>
+      <div><label for="t_retrieval">AI retrieval and quotation *</label><select id="t_retrieval"></select></div>
+      <div><label for="t_research">Non-commercial research mining *</label><select id="t_research"></select></div>
+      <div><label for="t_commercial">Commercial use *</label><select id="t_commercial"></select></div>
+    </div>
+    <div class="row">
+      <div><label for="t_attr">Attribution *</label>
+        <select id="t_attr"><option>required</option><option>requested</option><option>none</option></select></div>
+      <div><label for="t_benefit">Benefit-sharing *</label>
+        <select id="t_benefit"><option>none</option><option>negotiated</option><option>fee</option><option>community_fund</option></select></div>
+    </div>
+    <label for="t_note">Benefit-sharing note</label><input id="t_note" type="text" autocomplete="off">
+    <div class="check"><input id="t_sensitive" type="checkbox"><label for="t_sensitive">Sensitive community knowledge: every AI use needs community approval</label></div>
+    <div class="check"><input id="t_wd" type="checkbox" checked><label for="t_wd">Consent can be withdrawn</label></div>
+    <label for="t_days">Notice needed to withdraw (days, 0 to 365)</label><input id="t_days" type="number" min="0" max="365" value="30">
+  </fieldset>
+
+  <fieldset><legend>5. Governance (recommended)</legend>
+    <label for="g_body">Who decided these terms?</label><input id="g_body" type="text" placeholder="e.g. Library Management Committee" autocomplete="off">
+    <label for="g_date">Decision date</label><input id="g_date" type="date">
+    <label for="notes">Notes</label><textarea id="notes" rows="2"></textarea>
+  </fieldset>
+</div>
+
+<div class="sticky" aria-live="polite">
+  <div class="card"><h2>Checks</h2><div id="checks"></div></div>
+  <div class="card"><h2>In plain language</h2><div id="summary"></div></div>
+  <div class="card"><h2>Test the terms like an AI agent would</h2>
+    <label for="x_use">Planned use</label>
+    <select id="x_use"><option value="ai_training">AI training</option><option value="ai_retrieval">AI retrieval and quotation</option><option value="research_tdm">Non-commercial research text and data mining</option></select>
+    <div class="check"><input id="x_comm" type="checkbox"><label for="x_comm">The use is commercial</label></div>
+    <div id="verdict"></div>
+  </div>
+  <div class="card"><h2>Machine-readable record</h2>
+    <div class="bar">
+      <button type="button" id="copy">Copy JSON</button>
+      <button type="button" id="download" class="sec">Download cklc.json</button>
+    </div>
+    <pre id="json" tabindex="0" aria-label="JSON record"></pre>
+    <p class="hint">Publish the file next to your collection, for example at /cklc.json on your repository server.</p>
+  </div>
+</div>
+</main>
+<footer>
+  CKLC is an open prototype by John Maina, Meru University of Science &amp; Technology. Code: Apache-2.0. Documents: CC BY 4.0. This is a draft standard; it is not legal advice. Get legal advice before relying on it.
+</footer>
+
+<script src="cklc.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  ["t_training", "t_retrieval", "t_research", "t_commercial"].forEach(function (id) {
+    $(id).innerHTML = "<option>allow</option><option>ask</option><option>deny</option>";
+    $(id).value = "ask";
+  });
+
+  function val(id) { return $(id).value.trim(); }
+  function build() {
+    var rec = {
+      cklc_version: CKLC.VERSION,
+      collection: { id: val("c_id"), title: val("c_title") },
+      custodian: { name: val("u_name"), country: val("u_country").toUpperCase() },
+      contact: {},
+      status: $("status").value,
+      effective_date: val("effective"),
+      terms: {
+        ai_training: $("t_training").value,
+        ai_retrieval: $("t_retrieval").value,
+        research_tdm: $("t_research").value,
+        commercial_use: $("t_commercial").value,
+        attribution: $("t_attr").value,
+        benefit_sharing: $("t_benefit").value,
+        sensitive_knowledge: $("t_sensitive").checked,
+        consent_withdrawal: { supported: $("t_wd").checked }
+      }
+    };
+    if (val("c_url")) rec.collection.url = val("c_url");
+    if (val("u_url")) rec.custodian.url = val("u_url");
+    if (val("k_email")) rec.contact.email = val("k_email");
+    if (val("k_url")) rec.contact.url = val("k_url");
+    if (val("review")) rec.review_date = val("review");
+    if (rec.terms.consent_withdrawal.supported) rec.terms.consent_withdrawal.notice_days = parseInt($("t_days").value, 10);
+    if (rec.terms.benefit_sharing !== "none" && val("t_note")) rec.terms.benefit_sharing_note = val("t_note");
+    if (val("g_body") || val("g_date")) {
+      rec.governance = {};
+      if (val("g_body")) rec.governance.decision_body = val("g_body");
+      if (val("g_date")) rec.governance.decision_date = val("g_date");
+    }
+    if (val("notes")) rec.notes = val("notes");
+    return rec;
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function list(items, cls) { return "<ul>" + items.map(function (x) { return '<li class="' + cls + '">' + esc(x) + "</li>"; }).join("") + "</ul>"; }
+
+  function render() {
+    var rec = build(), r = CKLC.validate(rec), html = "";
+    if (r.valid) html += '<p class="good"><strong>Valid.</strong> This record follows CKLC v' + CKLC.VERSION + ".</p>";
+    else html += '<p class="err"><strong>Not valid yet.</strong> Fix these:</p>' + list(r.errors, "err");
+    if (r.warnings.length) html += "<p><strong>Advice</strong></p>" + list(r.warnings, "warn");
+    $("checks").innerHTML = html;
+    $("summary").innerHTML = r.valid ? "<ul>" + CKLC.summarize(rec).map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" : "<p class='hint'>Complete the form to see the summary.</p>";
+    $("json").textContent = JSON.stringify(rec, null, 2);
+    var v = $("verdict");
+    if (!r.valid) { v.innerHTML = "<p class='hint'>Fix the errors first.</p>"; return; }
+    var e = CKLC.evaluate(rec, { use: $("x_use").value, commercial: $("x_comm").checked });
+    var label = { allow: "ALLOWED", ask: "ASK PERMISSION FIRST", deny: "NOT ALLOWED" }[e.decision];
+    v.innerHTML = '<div class="verdict v-' + e.decision + '">' + label + "</div>" + list(e.reasons, "") +
+      (e.conditions.length ? "<p><strong>Conditions</strong></p>" + list(e.conditions, "") : "") +
+      (e.contact ? "<p>Contact: " + esc(e.contact) + "</p>" : "");
+  }
+
+  function fill(rec) {
+    var t = rec.terms || {}, c = rec.collection || {}, u = rec.custodian || {}, k = rec.contact || {}, g = rec.governance || {}, w = t.consent_withdrawal || {};
+    $("c_title").value = c.title || ""; $("c_id").value = c.id || ""; $("c_url").value = c.url || "";
+    $("u_name").value = u.name || ""; $("u_country").value = u.country || ""; $("u_url").value = u.url || "";
+    $("k_email").value = k.email || ""; $("k_url").value = k.url || "";
+    $("status").value = rec.status || "active"; $("effective").value = rec.effective_date || ""; $("review").value = rec.review_date || "";
+    $("t_training").value = t.ai_training || "ask"; $("t_retrieval").value = t.ai_retrieval || "ask";
+    $("t_research").value = t.research_tdm || "ask"; $("t_commercial").value = t.commercial_use || "ask";
+    $("t_attr").value = t.attribution || "required"; $("t_benefit").value = t.benefit_sharing || "none";
+    $("t_note").value = t.benefit_sharing_note || ""; $("t_sensitive").checked = !!t.sensitive_knowledge;
+    $("t_wd").checked = w.supported !== false; $("t_days").value = w.notice_days !== undefined ? w.notice_days : 30;
+    $("g_body").value = g.decision_body || ""; $("g_date").value = g.decision_date || ""; $("notes").value = rec.notes || "";
+    render();
+  }
+
+  document.querySelectorAll("input,select,textarea").forEach(function (el) {
+    el.addEventListener("input", render); el.addEventListener("change", render);
+  });
+  document.querySelectorAll("[data-example]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      fetch("examples/" + b.getAttribute("data-example"))
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(fill)
+        .catch(function () { $("checks").innerHTML = '<p class="err">Examples load only from a web server. Use GitHub Pages, or run: python3 -m http.server in the docs folder.</p>'; });
+    });
+  });
+  $("reset").addEventListener("click", function () { fill({}); });
+  $("copy").addEventListener("click", function () {
+    var text = $("json").textContent, b = $("copy");
+    function done() { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy JSON"; }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { window.getSelection().selectAllChildren($("json")); });
+    else { window.getSelection().selectAllChildren($("json")); }
+  });
+  $("download").addEventListener("click", function () {
+    var blob = new Blob([$("json").textContent + "\n"], { type: "application/json" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "cklc.json";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+  fill({});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "cklc_version": "0.1",
+  "collection": {
+    "id": "https://journals.example.org/index.php/ej",
+    "title": "Example Open Access Journal",
+    "url": "https://journals.example.org/index.php/ej"
+  },
+  "custodian": { "name": "Example University Press", "country": "KE", "url": "https://press.example.org" },
+  "contact": { "url": "https://press.example.org/contact" },
+  "status": "active",
+  "effective_date": "2027-06-01",
+  "terms": {
+    "ai_training": "allow",
+    "ai_retrieval": "allow",
+    "research_tdm": "allow",
+    "commercial_use": "allow",
+    "attribution": "required",
+    "benefit_sharing": "none",
+    "sensitive_knowledge": false,
+    "consent_withdrawal": { "supported": true, "notice_days": 60 }
+  },
+  "governance": { "decision_body": "Editorial Board", "decision_date": "2027-05-10" },
+  "notes": "Example record for demonstration. Open terms, attribution required."
+}

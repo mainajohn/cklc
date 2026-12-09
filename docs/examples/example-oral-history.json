@@ -1,0 +1,23 @@
+{
+  "cklc_version": "0.1",
+  "collection": {
+    "id": "urn:example:community-archive:oral-histories",
+    "title": "Community Oral Histories (example)"
+  },
+  "custodian": { "name": "Example Community Archive", "country": "KE" },
+  "contact": { "email": "elders-council@archive.example.org" },
+  "status": "active",
+  "effective_date": "2027-06-01",
+  "terms": {
+    "ai_training": "deny",
+    "ai_retrieval": "ask",
+    "research_tdm": "ask",
+    "commercial_use": "deny",
+    "attribution": "required",
+    "benefit_sharing": "none",
+    "sensitive_knowledge": true,
+    "consent_withdrawal": { "supported": true, "notice_days": 0 }
+  },
+  "governance": { "decision_body": "Community elders' council", "decision_date": "2027-05-20" },
+  "notes": "Example record for demonstration. Sensitive knowledge: every AI use needs community approval."
+}

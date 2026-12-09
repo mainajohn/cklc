@@ -1,0 +1,26 @@
+{
+  "cklc_version": "0.1",
+  "collection": {
+    "id": "https://repository.example.org/handle/theses",
+    "title": "Open Access Theses (example)",
+    "url": "https://repository.example.org/handle/theses"
+  },
+  "custodian": { "name": "Example University Library", "country": "KE", "url": "https://library.example.org" },
+  "contact": { "email": "repository@library.example.org" },
+  "status": "active",
+  "effective_date": "2027-06-01",
+  "review_date": "2028-06-01",
+  "terms": {
+    "ai_training": "ask",
+    "ai_retrieval": "allow",
+    "research_tdm": "allow",
+    "commercial_use": "ask",
+    "attribution": "required",
+    "benefit_sharing": "negotiated",
+    "benefit_sharing_note": "Commercial users agree benefit-sharing with the library before use.",
+    "sensitive_knowledge": false,
+    "consent_withdrawal": { "supported": true, "notice_days": 30 }
+  },
+  "governance": { "decision_body": "Library Management Committee", "decision_date": "2027-05-15" },
+  "notes": "Example record for demonstration. Replace every value with your own."
+}

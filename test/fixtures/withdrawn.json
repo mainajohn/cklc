@@ -1,0 +1,13 @@
+{
+  "cklc_version": "0.1",
+  "collection": { "id": "x", "title": "Withdrawn collection" },
+  "custodian": { "name": "Example", "country": "KE" },
+  "contact": { "email": "a@example.org" },
+  "status": "withdrawn",
+  "effective_date": "2027-06-01",
+  "terms": {
+    "ai_training": "allow", "ai_retrieval": "allow", "research_tdm": "allow", "commercial_use": "allow",
+    "attribution": "none", "benefit_sharing": "none",
+    "consent_withdrawal": { "supported": true, "notice_days": 0 }
+  }
+}
